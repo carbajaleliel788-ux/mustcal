@@ -4,7 +4,7 @@ Página web de un festival de música inventado, hecha como proyecto integrador 
 
 Todos los artistas del proyecto son ficticios.
 
-**Página publicada:** https://TU-PROYECTO.vercel.app
+**Página publicada:** https://mustcal.vercel.app
 
 **Repositorio:** https://github.com/TU-USUARIO/TU-REPOSITORIO
 
