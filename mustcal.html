@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festival de Música</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mustcal.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1 class="logo">mustcal</h1>
+
+      <nav>
+        <div class="nav-links">
+          <a href="#artistas">Artistas</a>
+          <a href="#horarios">Horarios</a>
+          <a href="#entradas">Entradas</a>
+          <a href="#reserva">Reserva</a>
+          <a href="#historial">Historial</a>
+        </div>
+
+        <div class="selector-tema">
+          <span>Tema:</span>
+          <button class="swatch swatch-azul" data-tema="azul" title="Azul"></button>
+          <button class="swatch swatch-morado" data-tema="morado" title="Morado"></button>
+          <button class="swatch swatch-rosa" data-tema="rosa" title="Rosa"></button>
+          <button class="swatch swatch-verde" data-tema="verde" title="Verde"></button>
+          <button class="swatch swatch-naranja" data-tema="naranja" title="Naranja"></button>
+          <button class="swatch swatch-oscuro" data-tema="oscuro" title="Oscuro"></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <section class="portada">
+    <p>14 y 15 de noviembre de 2026 - Michoacán de Ocampo</p>
+    <h2>Siente el pulso de la música</h2>
+
+    <div id="cuenta-regresiva" class="cuenta-regresiva"></div>
+
+    <p>Dos días de música en vivo. Ven con tus amigos y vive el festival más colorido del año.</p>
+    <a href="#entradas" class="boton">Comprar entradas</a>
+  </section>
+
+
+  <section id="artistas">
+    <h2>Artistas</h2>
+
+    <div class="filtros-genero">
+      <button class="filtro-btn activo" data-genero="todos">Todos</button>
+      <button class="filtro-btn" data-genero="pop">Pop</button>
+      <button class="filtro-btn" data-genero="indie">Indie</button>
+      <button class="filtro-btn" data-genero="electronica">Electrónica</button>
+      <button class="filtro-btn" data-genero="rock">Rock</button>
+    </div>
+
+    <div class="tarjetas">
+
+      <div class="tarjeta fade-in" data-genero="pop">
+        <img src="images/R.jpg" alt="Neón Lunar">
+        <h3>Neón Lunar</h3>
+        <p>Pop alternativo con sintetizadores.</p>
+      </div>
+
+      <div class="tarjeta fade-in" data-genero="indie">
+        <img src="images/indie.avif" alt="Rosa Eléctrica">
+        <h3>Rosa Eléctrica</h3>
+        <p>Indie y guitarras suaves.</p>
+      </div>
+
+      <div class="tarjeta fade-in" data-genero="electronica">
+        <img src="images/electronica.webp" alt="DJ Aurora">
+        <h3>DJ Aurora</h3>
+        <p>House y techno para bailar.</p>
+      </div>
+
+      <div class="tarjeta fade-in" data-genero="rock">
+        <img src="images/rock.webp" alt="Los Cometas">
+        <h3>Los Cometas</h3>
+        <p>Rock con mucha energía.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section id="horarios">
+    <h2>Horarios</h2>
+    <table class="fade-in">
+      <tr>
+        <th>Día</th>
+        <th>Hora</th>
+        <th>Artista</th>
+      </tr>
+      <tr>
+        <td>Sábado 14</td>
+        <td>4:00 PM</td>
+        <td>Rosa Eléctrica</td>
+      </tr>
+      <tr>
+        <td>Sábado 14</td>
+        <td>6:00 PM</td>
+        <td>Neón Lunar</td>
+      </tr>
+      <tr>
+        <td>Domingo 15</td>
+        <td>5:00 PM</td>
+        <td>Los Cometas</td>
+      </tr>
+      <tr>
+        <td>Domingo 15</td>
+        <td>8:00 PM</td>
+        <td>DJ Aurora</td>
+      </tr>
+    </table>
+  </section>
+
+
+  <section id="entradas">
+    <h2>Entradas</h2>
+    <div class="precios">
+
+      <div class="precio fade-in">
+        <h3>General</h3>
+        <p class="monto">$850 MXN</p>
+        <ul>
+          <li>Un día a elegir</li>
+          <li>Zona de comida</li>
+        </ul>
+      </div>
+
+      <div class="precio fade-in">
+        <h3>Pase 2 días</h3>
+        <p class="monto">$1,400 MXN</p>
+        <ul>
+          <li>Sábado y domingo</li>
+          <li>Pulsera de regalo</li>
+        </ul>
+      </div>
+
+      <div class="precio fade-in">
+        <h3>VIP</h3>
+        <p class="monto">$2,200 MXN</p>
+        <ul>
+          <li>Zona cerca del escenario</li>
+          <li>Agua y snacks gratis</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FORMULARIO DE RESERVA -->
+  <section id="reserva">
+    <h2>Reserva tus entradas</h2>
+    <form id="formulario" class="fade-in">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+
+      <label for="correo">Correo:</label>
+      <input type="email" id="correo" required>
+
+      <label for="tipo">Tipo de entrada:</label>
+      <select id="tipo">
+        <option>General - $850</option>
+        <option>Pase 2 días - $1,400</option>
+        <option>VIP - $2,200</option>
+      </select>
+
+      <!-- Contador de boletos -->
+      <label>Cantidad de boletos:</label>
+      <div class="contador-boletos">
+        <button type="button" id="restarBoleto">-</button>
+        <span id="cantidad">0</span>
+        <button type="button" id="sumarBoleto">+</button>
+      </div>
+
+      <!-- Total en vivo -->
+      <p id="totalReserva" class="total-reserva">Total: $0 MXN</p>
+
+      <button type="submit" id="btnRevisar">Revisar reserva</button>
+
+      <p id="mensaje"></p>
+    </form>
+
+    <!-- Resumen / confirmación de la reserva -->
+    <div id="resumen" class="resumen oculto">
+      <h3>Resumen de tu reserva</h3>
+      <p><strong>Nombre:</strong> <span id="resumenNombre"></span></p>
+      <p><strong>Correo:</strong> <span id="resumenCorreo"></span></p>
+      <p><strong>Entrada:</strong> <span id="resumenTipo"></span></p>
+      <p><strong>Boletos:</strong> <span id="resumenCantidad"></span></p>
+      <p><strong>Total:</strong> <span id="resumenTotal"></span></p>
+      <div class="botones-resumen">
+        <button type="button" id="btnEditar">Editar</button>
+        <button type="button" id="btnConfirmar">Confirmar reserva</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIAL DE RESERVAS -->
+  <section id="historial">
+    <h2>Historial de reservas</h2>
+
+    <div class="controles-historial">
+      <label for="filtroAnio">Filtrar por año:</label>
+      <select id="filtroAnio">
+        <option value="todos">Todos</option>
+      </select>
+      <button type="button" id="btnLimpiarHistorial" class="boton-peligro">Limpiar historial</button>
+    </div>
+
+    <div id="listaHistorial" class="lista-historial fade-in">
+      <p id="sinReservas">Aún no tienes reservas guardadas.</p>
+    </div>
+  </section>
+
+  <script>
+    /* ====== SELECTOR DE TEMA ====== */
+    const temas = {
+      azul:    { primary: '#2f4bd6', secondary: '#7b3fe4', accent: '#f59e0b' },
+      morado:  { primary: '#6d28d9', secondary: '#a855f7', accent: '#fbbf24' },
+      rosa:    { primary: '#db2777', secondary: '#f472b6', accent: '#facc15' },
+      verde:   { primary: '#047857', secondary: '#10b981', accent: '#fbbf24' },
+      naranja: { primary: '#c2410c', secondary: '#f97316', accent: '#60a5fa' },
+      oscuro:  { primary: '#6366f1', secondary: '#8b5cf6', accent: '#f59e0b' }
+    };
+
+    function aplicarTema(nombreTema) {
+      const tema = temas[nombreTema];
+      if (!tema) return;
+      document.documentElement.style.setProperty('--primary', tema.primary);
+      document.documentElement.style.setProperty('--secondary', tema.secondary);
+      document.documentElement.style.setProperty('--accent', tema.accent);
+      document.body.classList.toggle('modo-oscuro', nombreTema === 'oscuro');
+      document.querySelectorAll('.swatch').forEach(function (b) { b.classList.remove('activo'); });
+      const btnActivo = document.querySelector('.swatch[data-tema="' + nombreTema + '"]');
+      if (btnActivo) btnActivo.classList.add('activo');
+      localStorage.setItem('temaMustcal', nombreTema);
+    }
+
+    document.querySelectorAll('.swatch').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        aplicarTema(btn.dataset.tema);
+      });
+    });
+
+    const temaGuardado = localStorage.getItem('temaMustcal');
+    aplicarTema(temaGuardado && temas[temaGuardado] ? temaGuardado : 'azul');
+
+    /* ====== CONTADOR DE BOLETOS Y TOTAL EN VIVO ====== */
+    let boletos = 0;
+    const cantidad = document.getElementById("cantidad");
+    const btnSumarBoleto = document.getElementById("sumarBoleto");
+    const btnRestarBoleto = document.getElementById("restarBoleto");
+    const selectTipo = document.getElementById("tipo");
+    const totalReserva = document.getElementById("totalReserva");
+
+    const precios = {
+      "General - $850": 850,
+      "Pase 2 días - $1,400": 1400,
+      "VIP - $2,200": 2200
+    };
+
+    function actualizarTotal() {
+      const precioUnitario = precios[selectTipo.value] || 0;
+      const total = precioUnitario * boletos;
+      totalReserva.textContent = "Total: $" + total.toLocaleString("es-MX") + " MXN";
+    }
+
+    btnSumarBoleto.addEventListener("click", function () {
+      boletos++;
+      cantidad.innerText = boletos;
+      actualizarTotal();
+    });
+
+    btnRestarBoleto.addEventListener("click", function () {
+      if (boletos > 0) {
+        boletos--;
+        cantidad.innerText = boletos;
+        actualizarTotal();
+      }
+    });
+
+    selectTipo.addEventListener("change", actualizarTotal);
+    actualizarTotal();
+
+    /* ====== CONTADOR REGRESIVO DEL FESTIVAL ====== */
+    const fechaFestival = new Date("2026-11-14T16:00:00-06:00").getTime();
+    const cuentaRegresiva = document.getElementById("cuenta-regresiva");
+    let intervaloContador;
+
+    function actualizarContador() {
+      const ahora = new Date().getTime();
+      const diferencia = fechaFestival - ahora;
+
+      if (diferencia <= 0) {
+        cuentaRegresiva.innerHTML = "<p>¡mustcal 2026 ya está en marcha o ha concluido!</p>";
+        clearInterval(intervaloContador);
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+
+      cuentaRegresiva.innerHTML =
+        '<div class="bloque-tiempo"><span>' + dias + '</span>Días</div>' +
+        '<div class="bloque-tiempo"><span>' + horas + '</span>Horas</div>' +
+        '<div class="bloque-tiempo"><span>' + minutos + '</span>Min</div>';
+    }
+
+    actualizarContador();
+    intervaloContador = setInterval(actualizarContador, 60000);
+
+    /* ====== FILTRO DE ARTISTAS POR GÉNERO ====== */
+    document.querySelectorAll(".filtro-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".filtro-btn").forEach(function (b) { b.classList.remove("activo"); });
+        btn.classList.add("activo");
+        const genero = btn.dataset.genero;
+        document.querySelectorAll(".tarjeta").forEach(function (tarjeta) {
+          tarjeta.style.display = (genero === "todos" || tarjeta.dataset.genero === genero) ? "" : "none";
+        });
+      });
+    });
+
+    /* ====== ANIMACIÓN AL HACER SCROLL ====== */
+    const elementosFade = document.querySelectorAll(".fade-in");
+    const observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visible");
+          observador.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    elementosFade.forEach(function (el) { observador.observe(el); });
+
+    /* ====== FORMULARIO: VALIDACIÓN + RESUMEN + CONFIRMACIÓN ====== */
+    const formulario = document.getElementById("formulario");
+    const mensaje = document.getElementById("mensaje");
+    const resumen = document.getElementById("resumen");
+    const btnRevisar = document.getElementById("btnRevisar");
+    const btnEditar = document.getElementById("btnEditar");
+    const btnConfirmar = document.getElementById("btnConfirmar");
+
+    formulario.addEventListener("submit", function (evento) {
+      evento.preventDefault();
+      mensaje.innerText = "";
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const tipo = selectTipo.value;
+
+      if (nombre === "") {
+        mensaje.innerText = "El campo está vacío";
+        return;
+      }
+      if (nombre.length < 3) {
+        mensaje.innerText = "Debe tener mínimo 3 letras";
+        return;
+      }
+      if (boletos === 0) {
+        mensaje.innerText = "Elige al menos 1 boleto";
+        return;
+      }
+
+      const correo = document.getElementById("correo").value.trim();
+      const total = precios[tipo] * boletos;
+
+      document.getElementById("resumenNombre").textContent = nombre;
+      document.getElementById("resumenCorreo").textContent = correo;
+      document.getElementById("resumenTipo").textContent = tipo;
+      document.getElementById("resumenCantidad").textContent = boletos;
+      document.getElementById("resumenTotal").textContent = "$" + total.toLocaleString("es-MX") + " MXN";
+
+      resumen.classList.remove("oculto");
+      btnRevisar.style.display = "none";
+    });
+
+    btnEditar.addEventListener("click", function () {
+      resumen.classList.add("oculto");
+      btnRevisar.style.display = "";
+    });
+
+    btnConfirmar.addEventListener("click", function () {
+      const nombre = document.getElementById("nombre").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      const tipo = selectTipo.value;
+      const total = precios[tipo] * boletos;
+
+      guardarEnHistorial({
+        nombre: nombre,
+        correo: correo,
+        tipo: tipo,
+        cantidad: boletos,
+        total: total,
+        fecha: new Date().toISOString()
+      });
+
+      mensaje.innerText = "¡Listo, " + nombre + "! Tu reserva de " + boletos + (boletos === 1 ? " boleto" : " boletos") + " quedó guardada en tu historial.";
+
+      resumen.classList.add("oculto");
+      btnRevisar.style.display = "";
+
+      formulario.reset();
+      boletos = 0;
+      cantidad.innerText = boletos;
+      actualizarTotal();
+      renderizarHistorial();
+    });
+
+    /* ====== HISTORIAL DE RESERVAS ====== */
+    const CLAVE_HISTORIAL = "historialMustcal";
+    const listaHistorial = document.getElementById("listaHistorial");
+    const filtroAnio = document.getElementById("filtroAnio");
+    const btnLimpiarHistorial = document.getElementById("btnLimpiarHistorial");
+
+    function obtenerHistorial() {
+      return JSON.parse(localStorage.getItem(CLAVE_HISTORIAL)) || [];
+    }
+
+    function guardarEnHistorial(reserva) {
+      const historial = obtenerHistorial();
+      historial.push(reserva);
+      localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial));
+    }
+
+    function poblarFiltroAnios(historial) {
+      const anios = Array.from(new Set(historial.map(function (r) {
+        return new Date(r.fecha).getFullYear();
+      }))).sort(function (a, b) { return b - a; });
+
+      const valorActual = filtroAnio.value;
+      filtroAnio.innerHTML = '<option value="todos">Todos</option>' +
+        anios.map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join("");
+
+      const opciones = Array.from(filtroAnio.options).map(function (o) { return o.value; });
+      if (opciones.indexOf(valorActual) !== -1) {
+        filtroAnio.value = valorActual;
+      }
+    }
+
+    function renderizarHistorial() {
+      const historial = obtenerHistorial();
+      poblarFiltroAnios(historial);
+      const filtro = filtroAnio.value;
+
+      const filtrado = historial
+        .map(function (r, indice) { return { reserva: r, indice: indice }; })
+        .filter(function (item) {
+          return filtro === "todos" || new Date(item.reserva.fecha).getFullYear() === Number(filtro);
+        });
+
+      if (filtrado.length === 0) {
+        listaHistorial.innerHTML = '<p id="sinReservas">Aún no tienes reservas guardadas.</p>';
+        return;
+      }
+
+      listaHistorial.innerHTML = filtrado.map(function (item) {
+        const r = item.reserva;
+        const fecha = new Date(r.fecha).toLocaleString("es-MX");
+        return '<div class="tarjeta-historial">' +
+          '<div class="info-historial">' +
+            '<strong>' + r.nombre + '</strong> — ' + r.tipo + '<br>' +
+            r.cantidad + (r.cantidad === 1 ? ' boleto' : ' boletos') + ' · Total: $' + r.total.toLocaleString("es-MX") + ' MXN<br>' +
+            '<span class="fecha-historial">' + fecha + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn-eliminar-reserva" data-indice="' + item.indice + '">Eliminar</button>' +
+        '</div>';
+      }).join("");
+
+      document.querySelectorAll(".btn-eliminar-reserva").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          eliminarReserva(Number(btn.dataset.indice));
+        });
+      });
+    }
+
+    function eliminarReserva(indice) {
+      const historial = obtenerHistorial();
+      historial.splice(indice, 1);
+      localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial));
+      renderizarHistorial();
+    }
+
+    btnLimpiarHistorial.addEventListener("click", function () {
+      if (confirm("¿Seguro que quieres borrar todo tu historial de reservas? Esta acción no se puede deshacer.")) {
+        localStorage.removeItem(CLAVE_HISTORIAL);
+        renderizarHistorial();
+      }
+    });
+
+    filtroAnio.addEventListener("change", renderizarHistorial);
+
+    renderizarHistorial();
+  </script>
+
+  <footer>
+    <p>mustcal 2026 - Festival de música</p>
+    <p>Parque plaza las amerizas, Av. las nieves</p>
+    <p>
+      <a href="https://www.instagram.com" target="_blank">Instagram</a> |
+      <a href="https://www.youtube.com" target="_blank">YouTube</a>
+    </p>
+    <p>Proyecto escolar. Todos los artistas son ficticios.</p>
+  </footer>
+
+</body>
+</html>
