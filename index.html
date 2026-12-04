@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="neon">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d16">
+<title>mustcal 2026 — Festival de Música</title>
+<meta name="description" content="mustcal 2026: festival de música en Michoacán de Ocampo, 14 y 15 de noviembre.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* =================================================
+     VARIABLES DE TEMA (6 paletas)
+  ================================================= */
+  :root {
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --ease: cubic-bezier(.16,1,.3,1);
+  }
+
+  :root[data-theme="neon"] {
+    --color-primary: #a855f7;
+    --color-accent: #06b6d4;
+    --color-bg: #090d16;
+    --color-card: rgba(15,23,42,.6);
+    --color-card-solid: #121a2c;
+    --color-text: #f8fafc;
+    --color-muted: #94a3b8;
+    --gradient-glow: linear-gradient(135deg, #a855f7, #06b6d4);
+    --glass-border: rgba(255,255,255,.12);
+  }
+  :root[data-theme="cyberpunk"] {
+    --color-primary: #ff007f;
+    --color-accent: #00f0ff;
+    --color-bg: #0d001a;
+    --color-card: rgba(26,0,48,.55);
+    --color-card-solid: #1d0433;
+    --color-text: #ffffff;
+    --color-muted: #c4b5d4;
+    --gradient-glow: linear-gradient(135deg, #ff007f, #00f0ff);
+    --glass-border: rgba(255,0,127,.25);
+  }
+  :root[data-theme="gold"] {
+    --color-primary: #f59e0b;
+    --color-accent: #fbbf24;
+    --color-bg: #0f0d0a;
+    --color-card: rgba(28,25,23,.6);
+    --color-card-solid: #1d1915;
+    --color-text: #fffbeb;
+    --color-muted: #c9b89a;
+    --gradient-glow: linear-gradient(135deg, #d97706, #fef08a);
+    --glass-border: rgba(245,158,11,.25);
+  }
+  :root[data-theme="sunset"] {
+    --color-primary: #ff4500;
+    --color-accent: #ff8c00;
+    --color-bg: #14080e;
+    --color-card: rgba(36,16,26,.6);
+    --color-card-solid: #241019;
+    --color-text: #fff5f5;
+    --color-muted: #d8a9a9;
+    --gradient-glow: linear-gradient(135deg, #ff4500, #ff8c00);
+    --glass-border: rgba(255,69,0,.25);
+  }
+  :root[data-theme="emerald"] {
+    --color-primary: #10b981;
+    --color-accent: #06b6d4;
+    --color-bg: #021a14;
+    --color-card: rgba(6,44,34,.6);
+    --color-card-solid: #06281f;
+    --color-text: #ecfdf5;
+    --color-muted: #9fd4c1;
+    --gradient-glow: linear-gradient(135deg, #10b981, #06b6d4);
+    --glass-border: rgba(16,185,129,.25);
+  }
+  :root[data-theme="light"] {
+    --color-primary: #6366f1;
+    --color-accent: #ec4899;
+    --color-bg: #f5f6fb;
+    --color-card: rgba(255,255,255,.65);
+    --color-card-solid: #ffffff;
+    --color-text: #0f172a;
+    --color-muted: #64748b;
+    --gradient-glow: linear-gradient(135deg, #6366f1, #ec4899);
+    --glass-border: rgba(99,102,241,.2);
+  }
+
+  /* =================================================
+     BASE
+  ================================================= */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color .4s ease, color .4s ease;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'Syne', 'Plus Jakarta Sans', sans-serif; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  ::selection { background: var(--color-primary); color: #fff; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  .text-gradient {
+    background: var(--gradient-glow);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .eyebrow {
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-weight: 800;
+  }
+
+  /* Fondo ambiental: gradientes, SIN blur (mucho más barato que filter:blur) */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .18;
+    transition: opacity .4s ease;
+    background:
+      radial-gradient(520px circle at 12% 15%, var(--color-primary), transparent 60%),
+      radial-gradient(560px circle at 88% 30%, var(--color-accent), transparent 60%),
+      radial-gradient(480px circle at 30% 95%, var(--color-primary), transparent 60%);
+  }
+
+  /* =================================================
+     PANELES: glass (pocos, con blur) vs panel (solido, barato)
+  ================================================= */
+  .glass {
+    background: var(--color-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 40px rgba(0,0,0,.3);
+  }
+  .panel {
+    background: var(--color-card-solid);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 28px rgba(0,0,0,.22);
+    transition: background-color .4s ease, border-color .4s ease;
+  }
+
+  /* =================================================
+     BOTONES
+  ================================================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary { background: var(--gradient-glow); color: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+  .btn-primary:hover { transform: translateY(-3px) rotateX(6deg); }
+  .btn-ghost { background: rgba(255,255,255,.06); border: 1px solid var(--glass-border); color: var(--color-text); }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); transform: translateY(-3px) rotateX(6deg); }
+  .btn-sm { padding: 10px 20px; font-size: .7rem; }
+  .btn-block { width: 100%; justify-content: center; }
+
+  /* =================================================
+     HEADER / NAV
+  ================================================= */
+  header { position: sticky; top: 0; z-index: 100; padding: 16px; }
+  .nav-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 20px;
+    border-radius: var(--radius-lg);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: .04em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-badge {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--gradient-glow);
+    font-size: 1rem;
+  }
+  .nav-links {
+    display: flex; flex-wrap: wrap; gap: 20px;
+    list-style: none; margin: 0; padding: 0;
+    font-size: .82rem; font-weight: 700;
+  }
+  .nav-links a { text-decoration: none; opacity: .85; transition: opacity .2s ease, color .2s ease; }
+  .nav-links a:hover { opacity: 1; color: var(--color-accent); }
+
+  /* =================================================
+     HERO + CONTADOR
+  ================================================= */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 110px 20px 60px;
+  }
+  .hero-inner { max-width: 820px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 18px; border-radius: 999px;
+    font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    margin-bottom: 26px;
+  }
+  .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: ping 1.6s infinite; }
+  @keyframes ping {
+    0% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); }
+    70% { box-shadow: 0 0 0 10px rgba(52,211,153,0); }
+    100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 6vw, 4.2rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.08;
+    margin: 0 0 20px;
+  }
+  .hero p.lead {
+    max-width: 580px; margin: 0 auto 34px;
+    color: var(--color-muted);
+    font-size: 1.02rem;
+    line-height: 1.6;
+  }
+
+  .countdown-card { max-width: 540px; margin: 0 auto 34px; padding: 26px; border-radius: var(--radius-lg); }
+  .countdown-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: var(--color-muted); font-weight: 700; margin-bottom: 16px; }
+  .countdown-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+  .countdown-cell { padding: 12px 6px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--glass-border); }
+  .countdown-cell span { display: block; font-family: 'Syne', sans-serif; font-size: clamp(1.3rem, 4vw, 2.1rem); font-weight: 800; }
+  .countdown-cell small { font-size: .6rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-accent); font-weight: 700; }
+  .countdown-done { grid-column: span 4; font-weight: 700; color: var(--color-accent); padding: 10px; font-size: .95rem; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+  /* =================================================
+     SECCIONES
+  ================================================= */
+  .section { padding: 86px 20px; }
+  .section-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+  .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin: 8px 0 0; text-transform: uppercase; }
+  .section-head p { color: var(--color-muted); font-size: .9rem; margin-top: 10px; }
+
+  /* =================================================
+     FILTROS
+  ================================================= */
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
+  .filter-btn {
+    padding: 10px 20px; border-radius: 14px;
+    font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
+    cursor: pointer; border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,.04); color: var(--color-text);
+    transition: background .25s ease, transform .2s ease, color .25s ease;
+  }
+  .filter-btn:hover { transform: translateY(-2px); }
+  .filter-btn.active { background: var(--gradient-glow); border-color: transparent; color: #fff; }
+
+  /* =================================================
+     TARJETAS DE ARTISTAS (con tilt 3D dinámico por JS)
+  ================================================= */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 26px; margin-top: 40px; }
+  .tilt-wrap { perspective: 1000px; }
+  .card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform .18s var(--ease), box-shadow .25s ease;
+  }
+  .card:hover { box-shadow: 0 25px 50px -12px rgba(0,0,0,.5); }
+  .card-media { position: relative; height: 200px; overflow: hidden; }
+  .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .card:hover .card-media img { transform: scale(1.08); }
+  .card-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--color-card-solid), transparent 65%); }
+  .card-tag {
+    position: absolute; top: 14px; right: 14px; z-index: 2;
+    font-size: .6rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+    padding: 5px 12px; border-radius: 999px; color: #fff; background: var(--gradient-glow);
+  }
+  .card-body { padding: 20px 22px 22px; transform: translateZ(20px); }
+  .card-body h3 { font-size: 1.25rem; margin: 0 0 4px; }
+  .card-schedule { font-size: .72rem; font-weight: 700; color: var(--color-accent); margin: 0 0 10px; }
+  .card-body p.desc { color: var(--color-muted); font-size: .86rem; line-height: 1.5; margin: 0; }
+
+  /* =================================================
+     HORARIOS
+  ================================================= */
+  .schedule-panel { padding: 8px; border-radius: var(--radius-lg); overflow: hidden; margin-top: 10px; }
+  table.schedule { width: 100%; border-collapse: collapse; }
+  table.schedule th, table.schedule td { padding: 14px 18px; text-align: left; font-size: .9rem; }
+  table.schedule thead th { font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-muted); border-bottom: 1px solid var(--glass-border); }
+  table.schedule tbody tr { border-bottom: 1px solid var(--glass-border); transition: background .2s ease; }
+  table.schedule tbody tr:last-child { border-bottom: none; }
+  table.schedule tbody tr:hover { background: rgba(255,255,255,.04); }
+  table.schedule td strong { color: var(--color-accent); }
+
+  /* =================================================
+     PRECIOS
+  ================================================= */
+  .price-card {
+    padding: 28px 24px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    transform-style: preserve-3d;
+    transition: transform .3s var(--ease), box-shadow .3s ease;
+  }
+  .price-card:hover {
+    transform: perspective(600px) rotateX(4deg) rotateY(-4deg) translateY(-6px);
+    box-shadow: 0 20px 34px rgba(0,0,0,.3);
+  }
+  .price-card h3 { margin: 0 0 6px; }
+  .price-card .price { font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 800; margin: 0 0 14px; }
+  .price-card ul { text-align: left; color: var(--color-muted); font-size: .85rem; padding-left: 18px; margin: 0; }
+
+  /* =================================================
+     FORMULARIO DE RESERVA
+  ================================================= */
+  .ticket-shell { border-radius: var(--radius-lg); padding: 34px; margin-top: 10px; }
+  .ticket-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+  @media (max-width: 760px) { .ticket-grid { grid-template-columns: 1fr; } }
+
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); margin-bottom: 8px; }
+  .field input, .field select {
+    width: 100%; padding: 13px 14px; border-radius: 12px;
+    border: 1px solid var(--glass-border); background: rgba(255,255,255,.04); color: var(--color-text);
+    font-size: .9rem; font-family: inherit;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .field select option { background: var(--color-card-solid); color: var(--color-text); }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(168,85,247,.18); }
+
+  .qty-row { display: flex; align-items: center; gap: 14px; }
+  .qty-btn {
+    width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,.05); color: var(--color-text); font-size: 1.2rem; cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .qty-btn:hover { background: var(--gradient-glow); color: #fff; transform: translateY(-2px); }
+  .qty-value { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; min-width: 32px; text-align: center; }
+
+  .promo-row { display: flex; gap: 8px; }
+  .promo-row input { flex: 1; }
+  .promo-msg { font-size: .74rem; margin-top: 6px; font-weight: 700; min-height: 16px; }
+  .promo-msg.ok { color: #34d399; }
+  .promo-msg.bad { color: #f87171; }
+
+  .summary-card { border-radius: var(--radius-lg); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+  .summary-row { display: flex; justify-content: space-between; font-size: .86rem; padding: 7px 0; color: var(--color-muted); }
+  .summary-row strong { color: var(--color-text); font-weight: 700; }
+  .summary-divider { border-top: 1px solid var(--glass-border); margin: 10px 0; }
+  .summary-total { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 20px; }
+  .summary-total span:first-child { font-weight: 800; font-size: .9rem; text-transform: uppercase; }
+  .summary-total span:last-child { font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 800; }
+  #mensajeForm { min-height: 20px; font-size: .82rem; font-weight: 700; margin-top: 10px; text-align: center; }
+
+  /* =================================================
+     MODAL DE RECIBO / CONFIRMACION
+  ================================================= */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(3,4,8,.78);
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s ease;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: auto; }
+  .modal-box {
+    width: 100%; max-width: 460px; border-radius: var(--radius-lg); padding: 28px;
+    transform: scale(.94); transition: transform .3s var(--ease);
+  }
+  .modal-overlay.open .modal-box { transform: scale(1); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 16px; margin-bottom: 18px; }
+  .modal-head h3 { margin: 0; font-size: 1.05rem; }
+  .modal-close { background: none; border: none; color: var(--color-muted); font-size: 1.2rem; cursor: pointer; }
+
+  .receipt { border-radius: 16px; padding: 18px; background: rgba(255,255,255,.03); border: 1px solid var(--glass-border); font-size: .85rem; }
+  .receipt-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--glass-border); }
+  .receipt-row:last-child { border-bottom: none; }
+  .receipt-row span:first-child { color: var(--color-muted); }
+  .receipt-total { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; margin-top: 4px; }
+  .receipt-total span:last-child { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.35rem; }
+
+  .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
+  .modal-actions button { flex: 1; padding: 13px; border-radius: 12px; border: none; font-weight: 800; font-size: .76rem; text-transform: uppercase; cursor: pointer; }
+  .btn-secondary { background: rgba(255,255,255,.07); color: var(--color-text); }
+  .btn-confirm { background: var(--gradient-glow); color: #fff; }
+
+  /* =================================================
+     HISTORIAL
+  ================================================= */
+  .history-shell { padding: 30px; border-radius: var(--radius-lg); }
+  .history-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--glass-border); padding-bottom: 20px; margin-bottom: 20px; }
+  .history-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .history-controls select {
+    padding: 10px 14px; border-radius: 12px; border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,.04); color: var(--color-text); font-size: .74rem; font-weight: 700; text-transform: uppercase;
+  }
+  .btn-danger {
+    padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(248,113,113,.4);
+    background: rgba(248,113,113,.08); color: #f87171;
+    font-size: .7rem; font-weight: 800; text-transform: uppercase; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: background .2s ease;
+  }
+  .btn-danger:hover { background: rgba(248,113,113,.2); }
+
+  table.history { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  table.history thead th { text-align: left; padding: 10px 14px; font-size: .66rem; text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); border-bottom: 1px solid var(--glass-border); }
+  table.history tbody td { padding: 14px; border-bottom: 1px solid var(--glass-border); }
+  table.history tbody tr:hover { background: rgba(255,255,255,.03); }
+  .del-row-btn { background: none; border: 1px solid rgba(248,113,113,.4); color: #f87171; border-radius: 10px; padding: 5px 10px; font-size: .68rem; cursor: pointer; }
+  .del-row-btn:hover { background: rgba(248,113,113,.15); }
+  .empty-history { text-align: center; padding: 50px 10px; color: var(--color-muted); font-size: .88rem; display: none; }
+
+  /* =================================================
+     FOOTER
+  ================================================= */
+  footer { padding: 40px 20px; text-align: center; font-size: .8rem; color: var(--color-muted); border-top: 1px solid var(--glass-border); }
+  footer a { color: var(--color-accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer p { margin: 6px 0; }
+
+  /* =================================================
+     SELECTOR DE TEMA FLOTANTE
+  ================================================= */
+  .theme-dock { position: fixed; bottom: 22px; right: 22px; z-index: 200; }
+  .theme-toggle {
+    width: 54px; height: 54px; border-radius: 16px; border: none; cursor: pointer;
+    background: var(--gradient-glow); color: #fff; font-size: 1.3rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px rgba(0,0,0,.35);
+    transition: transform .25s ease;
+  }
+  .theme-toggle:hover { transform: scale(1.08) translateY(-2px); }
+  .theme-menu {
+    width: 220px; border-radius: var(--radius-md); padding: 10px;
+    display: flex; flex-direction: column; gap: 2px;
+    position: absolute; bottom: 64px; right: 0;
+    opacity: 0; transform: translateY(10px) scale(.96); pointer-events: none;
+    transition: opacity .25s var(--ease), transform .25s var(--ease);
+  }
+  .theme-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  .theme-menu-label { font-size: .64rem; text-transform: uppercase; letter-spacing: .1em; color: var(--color-muted); font-weight: 800; margin: 4px 10px 8px; }
+  .theme-opt {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; border: none; background: transparent; cursor: pointer;
+    padding: 9px 10px; border-radius: 10px;
+    font-size: .8rem; font-weight: 600; color: var(--color-text);
+    transition: background .2s ease;
+  }
+  .theme-opt:hover { background: rgba(255,255,255,.08); }
+  .theme-opt span.label { display: flex; align-items: center; gap: 8px; }
+  .theme-opt .dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+  .theme-opt .check { opacity: 0; color: var(--color-accent); }
+  .theme-opt.active .check { opacity: 1; }
+
+  /* =================================================
+     ANIMACION FADE-IN AL HACER SCROLL
+  ================================================= */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+  <div class="ambient" aria-hidden="true"></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header>
+    <div class="nav-shell glass">
+      <a href="#top" class="logo">
+        <span class="logo-badge">🎵</span>
+        must<span class="text-gradient">cal</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#artistas">Artistas</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#entradas">Entradas</a></li>
+        <li><a href="#reserva">Reserva</a></li>
+        <li><a href="#historial">Historial</a></li>
+      </ul>
+      <a href="#reserva" class="btn btn-primary btn-sm">Comprar</a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="hero-inner reveal">
+      <div class="hero-badge glass">
+        <span class="hero-dot"></span>
+        14 Y 15 DE NOVIEMBRE 2026 · MICHOACÁN DE OCAMPO
+      </div>
+
+      <h1>Siente el pulso<br><span class="text-gradient">de la música</span></h1>
+
+      <p class="lead">Dos días de música en vivo. Ven con tus amigos y vive el festival más colorido del año.</p>
+
+      <div class="countdown-card glass">
+        <div class="countdown-label">El festival comienza en</div>
+        <div class="countdown-grid" id="countdown">
+          <div class="countdown-cell"><span id="cdDias">00</span><small>Días</small></div>
+          <div class="countdown-cell"><span id="cdHoras">00</span><small>Horas</small></div>
+          <div class="countdown-cell"><span id="cdMinutos">00</span><small>Min</small></div>
+          <div class="countdown-cell"><span id="cdSegundos">00</span><small>Seg</small></div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a href="#entradas" class="btn btn-primary">🎟️ Comprar entradas</a>
+        <a href="#artistas" class="btn btn-ghost">▶ Ver lineup</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ARTISTAS ===================== -->
+  <section class="section" id="artistas">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Artistas confirmados</span>
+        <h2>Line<span class="text-gradient">up</span> 2026</h2>
+      </div>
+
+      <div class="filters reveal">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="pop">Pop</button>
+        <button class="filter-btn" data-filter="indie">Indie</button>
+        <button class="filter-btn" data-filter="electronica">Electrónica</button>
+        <button class="filter-btn" data-filter="rock">Rock</button>
+      </div>
+
+      <div class="grid-3" id="artistGrid">
+
+        <div class="tilt-wrap reveal artist-item" data-category="pop">
+          <div class="card panel">
+            <div class="card-media">
+              <img src="images/R.jpg" alt="Neón Lunar" loading="lazy">
+              <span class="card-tag">Pop</span>
+            </div>
+            <div class="card-body">
+              <h3>Neón Lunar</h3>
+              <p class="card-schedule">Sábado 14 · 6:00 PM</p>
+              <p class="desc">Pop alternativo con sintetizadores.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-wrap reveal artist-item" data-category="indie">
+          <div class="card panel">
+            <div class="card-media">
+              <img src="images/indie.avif" alt="Rosa Eléctrica" loading="lazy">
+              <span class="card-tag">Indie</span>
+            </div>
+            <div class="card-body">
+              <h3>Rosa Eléctrica</h3>
+              <p class="card-schedule">Sábado 14 · 4:00 PM</p>
+              <p class="desc">Indie y guitarras suaves.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-wrap reveal artist-item" data-category="electronica">
+          <div class="card panel">
+            <div class="card-media">
+              <img src="images/electronica.webp" alt="DJ Aurora" loading="lazy">
+              <span class="card-tag">Electrónica</span>
+            </div>
+            <div class="card-body">
+              <h3>DJ Aurora</h3>
+              <p class="card-schedule">Domingo 15 · 8:00 PM</p>
+              <p class="desc">House y techno para bailar.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-wrap reveal artist-item" data-category="rock">
+          <div class="card panel">
+            <div class="card-media">
+              <img src="images/rock.webp" alt="Los Cometas" loading="lazy">
+              <span class="card-tag">Rock</span>
+            </div>
+            <div class="card-body">
+              <h3>Los Cometas</h3>
+              <p class="card-schedule">Domingo 15 · 5:00 PM</p>
+              <p class="desc">Rock con mucha energía.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HORARIOS ===================== -->
+  <section class="section" id="horarios">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">No te lo pierdas</span>
+        <h2>Horarios</h2>
+      </div>
+
+      <div class="schedule-panel panel reveal">
+        <table class="schedule">
+          <thead>
+            <tr><th>Día</th><th>Hora</th><th>Artista</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sábado 14</td><td>4:00 PM</td><td><strong>Rosa Eléctrica</strong></td></tr>
+            <tr><td>Sábado 14</td><td>6:00 PM</td><td><strong>Neón Lunar</strong></td></tr>
+            <tr><td>Domingo 15</td><td>5:00 PM</td><td><strong>Los Cometas</strong></td></tr>
+            <tr><td>Domingo 15</td><td>8:00 PM</td><td><strong>DJ Aurora</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ENTRADAS (precios) ===================== -->
+  <section class="section" id="entradas">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Tipos de acceso</span>
+        <h2>Entradas</h2>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="panel price-card">
+          <h3>General</h3>
+          <p class="price text-gradient">$850 MXN</p>
+          <ul>
+            <li>Un día a elegir</li>
+            <li>Zona de comida</li>
+          </ul>
+        </div>
+        <div class="panel price-card">
+          <h3>Pase 2 días</h3>
+          <p class="price text-gradient">$1,400 MXN</p>
+          <ul>
+            <li>Sábado y domingo</li>
+            <li>Pulsera de regalo</li>
+          </ul>
+        </div>
+        <div class="panel price-card">
+          <h3>VIP</h3>
+          <p class="price text-gradient">$2,200 MXN</p>
+          <ul>
+            <li>Zona cerca del escenario</li>
+            <li>Agua y snacks gratis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESERVA (formulario + calculadora) ===================== -->
+  <section class="section" id="reserva">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Reserva oficial</span>
+        <h2>Reserva tus <span class="text-gradient">entradas</span></h2>
+        <p>Calcula tu total en tiempo real y confirma tu reserva.</p>
+      </div>
+
+      <div class="ticket-shell glass reveal">
+        <form class="ticket-grid" id="formulario">
+          <div>
+            <div class="field">
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+            </div>
+            <div class="field">
+              <label for="correo">Correo electrónico</label>
+              <input type="email" id="correo" required placeholder="tucorreo@ejemplo.com">
+            </div>
+            <div class="field">
+              <label for="tipo">Tipo de entrada</label>
+              <select id="tipo">
+                <option value="850">General — $850 MXN</option>
+                <option value="1400">Pase 2 días — $1,400 MXN</option>
+                <option value="2200">VIP — $2,200 MXN</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Cantidad de boletos</label>
+              <div class="qty-row">
+                <button type="button" class="qty-btn" id="restarBoleto">−</button>
+                <span class="qty-value" id="cantidad">0</span>
+                <button type="button" class="qty-btn" id="sumarBoleto">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="promo">Código promocional</label>
+              <div class="promo-row">
+                <input type="text" id="promo" placeholder="MUSTCAL15">
+                <button type="button" class="btn btn-ghost btn-sm" id="btnPromo">Aplicar</button>
+              </div>
+              <p class="promo-msg" id="promoMsg"></p>
+            </div>
+          </div>
+
+          <div class="summary-card panel">
+            <div>
+              <h3 style="margin:0 0 16px; font-size:1.05rem;">Resumen en vivo</h3>
+              <div class="summary-row"><span>Precio unitario</span><strong id="sumUnit">$0 MXN</strong></div>
+              <div class="summary-row"><span>Cantidad</span><strong id="sumQty">0</strong></div>
+              <div class="summary-row"><span>Subtotal</span><strong id="sumSubtotal">$0 MXN</strong></div>
+              <div class="summary-row" id="sumDiscountRow" style="display:none;"><span>Descuento</span><strong id="sumDiscount" style="color:#34d399;">-$0 MXN</strong></div>
+              <div class="summary-divider"></div>
+              <div class="summary-total"><span>Total</span><span class="text-gradient" id="sumTotal">$0 MXN</span></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="btnRevisar">Revisar reserva</button>
+            <p id="mensajeForm"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MODAL DE CONFIRMACION ===================== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box glass">
+      <div class="modal-head">
+        <h3>🧾 Confirmación de reserva</h3>
+        <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="receipt">
+        <div class="receipt-row"><span>Folio</span><span id="recFolio">#MUS-00000</span></div>
+        <div class="receipt-row"><span>Nombre</span><span id="recNombre">-</span></div>
+        <div class="receipt-row"><span>Correo</span><span id="recCorreo">-</span></div>
+        <div class="receipt-row"><span>Entrada</span><span id="recTipo">-</span></div>
+        <div class="receipt-row"><span>Boletos</span><span id="recCantidad">0</span></div>
+        <div class="receipt-row"><span>Fecha de reserva</span><span id="recFecha">-</span></div>
+        <div class="receipt-total"><span>Total</span><span class="text-gradient" id="recTotal">$0 MXN</span></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btnEditar">Editar</button>
+        <button class="btn-confirm" id="btnConfirmar">Confirmar reserva</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== HISTORIAL ===================== -->
+  <section class="section" id="historial">
+    <div class="container">
+      <div class="panel history-shell reveal">
+        <div class="history-head">
+          <div>
+            <span class="eyebrow">Tus reservas</span>
+            <h2 style="margin:6px 0 0; font-size:1.5rem;">Historial</h2>
+          </div>
+          <div class="history-controls">
+            <select id="filtroAnio">
+              <option value="todos">Todos los años</option>
+            </select>
+            <button class="btn-danger" id="btnLimpiarHistorial">🗑️ Limpiar historial</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="history">
+            <thead>
+              <tr><th>Folio</th><th>Cliente</th><th>Entrada</th><th>Boletos</th><th>Total</th><th>Fecha</th><th></th></tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-history" id="emptyHistory">Aún no tienes reservas guardadas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <p><strong>mustcal 2026</strong> · Festival de música</p>
+    <p>Parque plaza las amerizas, Av. las nieves</p>
+    <p><a href="https://www.instagram.com" target="_blank">Instagram</a> · <a href="https://www.youtube.com" target="_blank">YouTube</a></p>
+    <p style="opacity:.6;">Proyecto escolar. Todos los artistas son ficticios.</p>
+  </footer>
+
+  <!-- ===================== SELECTOR DE TEMA FLOTANTE ===================== -->
+  <div class="theme-dock">
+    <div class="theme-menu glass" id="themeMenu">
+      <div class="theme-menu-label">Paletas de color</div>
+      <button class="theme-opt" data-theme="neon"><span class="label"><span class="dot" style="background:#a855f7;"></span>Neón</span><span class="check">✓</span></button>
+      <button class="theme-opt" data-theme="cyberpunk"><span class="label"><span class="dot" style="background:#ff007f;"></span>Cyberpunk</span><span class="check">✓</span></button>
+      <button class="theme-opt" data-theme="gold"><span class="label"><span class="dot" style="background:#f59e0b;"></span>Dorado</span><span class="check">✓</span></button>
+      <button class="theme-opt" data-theme="sunset"><span class="label"><span class="dot" style="background:#ff4500;"></span>Atardecer</span><span class="check">✓</span></button>
+      <button class="theme-opt" data-theme="emerald"><span class="label"><span class="dot" style="background:#10b981;"></span>Esmeralda</span><span class="check">✓</span></button>
+      <button class="theme-opt" data-theme="light"><span class="label"><span class="dot" style="background:#6366f1;"></span>Claro</span><span class="check">✓</span></button>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema de color">🎨</button>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ====== SELECTOR DE TEMA ====== */
+    var root = document.documentElement;
+    var temasValidos = ['neon', 'cyberpunk', 'gold', 'sunset', 'emerald', 'light'];
+    var themeToggle = document.getElementById('themeToggle');
+    var themeMenu = document.getElementById('themeMenu');
+    var themeOpts = document.querySelectorAll('.theme-opt');
+
+    function aplicarTema(nombre) {
+      if (temasValidos.indexOf(nombre) === -1) nombre = 'neon';
+      root.setAttribute('data-theme', nombre);
+      themeOpts.forEach(function (opt) {
+        opt.classList.toggle('active', opt.dataset.theme === nombre);
+      });
+      localStorage.setItem('mustcalTema', nombre);
+    }
+
+    themeToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      themeMenu.classList.toggle('open');
+    });
+    document.addEventListener('click', function (e) {
+      if (!themeMenu.contains(e.target) && e.target !== themeToggle) {
+        themeMenu.classList.remove('open');
+      }
+    });
+    themeOpts.forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        aplicarTema(opt.dataset.theme);
+        themeMenu.classList.remove('open');
+      });
+    });
+
+    aplicarTema(localStorage.getItem('mustcalTema') || 'neon');
+
+    /* ====== CONTADOR REGRESIVO ====== */
+    var fechaFestival = new Date("2026-11-14T16:00:00-06:00").getTime();
+    var cdDias = document.getElementById('cdDias');
+    var cdHoras = document.getElementById('cdHoras');
+    var cdMinutos = document.getElementById('cdMinutos');
+    var cdSegundos = document.getElementById('cdSegundos');
+    var countdownEl = document.getElementById('countdown');
+    var intervaloContador;
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function actualizarContador() {
+      var diferencia = fechaFestival - Date.now();
+      if (diferencia <= 0) {
+        countdownEl.innerHTML = '<div class="countdown-done">mustcal 2026 ya está en marcha o ha concluido</div>';
+        clearInterval(intervaloContador);
+        return;
+      }
+      var dias = Math.floor(diferencia / 86400000);
+      var horas = Math.floor((diferencia % 86400000) / 3600000);
+      var minutos = Math.floor((diferencia % 3600000) / 60000);
+      var segundos = Math.floor((diferencia % 60000) / 1000);
+      cdDias.textContent = pad(dias);
+      cdHoras.textContent = pad(horas);
+      cdMinutos.textContent = pad(minutos);
+      cdSegundos.textContent = pad(segundos);
+    }
+
+    actualizarContador();
+    intervaloContador = setInterval(actualizarContador, 1000);
+
+    /* ====== FADE-IN AL HACER SCROLL ====== */
+    var reveals = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(function (el) { io.observe(el); });
+
+    /* ====== FILTRO DE ARTISTAS ====== */
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    var artistItems = document.querySelectorAll('.artist-item');
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var filtro = btn.dataset.filter;
+        artistItems.forEach(function (item) {
+          item.style.display = (filtro === 'todos' || item.dataset.category === filtro) ? '' : 'none';
+        });
+      });
+    });
+
+    /* ====== TILT 3D CON requestAnimationFrame (solo tarjetas de artistas) ====== */
+    document.querySelectorAll('.tilt-wrap').forEach(function (wrap) {
+      var card = wrap.querySelector('.card');
+      var pendiente = null;
+
+      wrap.addEventListener('mouseenter', function () {
+        card.style.willChange = 'transform';
+      });
+
+      wrap.addEventListener('mousemove', function (e) {
+        if (pendiente) return;
+        pendiente = requestAnimationFrame(function () {
+          var rect = wrap.getBoundingClientRect();
+          var x = e.clientX - rect.left;
+          var y = e.clientY - rect.top;
+          var rotY = ((x - rect.width / 2) / (rect.width / 2)) * 8;
+          var rotX = ((y - rect.height / 2) / (rect.height / 2)) * -8;
+          card.style.transform = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-6px)';
+          pendiente = null;
+        });
+      });
+
+      wrap.addEventListener('mouseleave', function () {
+        card.style.transform = '';
+        card.style.willChange = 'auto';
+      });
+    });
+
+    /* ====== CALCULADORA DE RESERVA EN VIVO ====== */
+    var boletos = 0;
+    var descuentoPorcentaje = 0;
+
+    var cantidadEl = document.getElementById('cantidad');
+    var selectTipo = document.getElementById('tipo');
+    var sumUnit = document.getElementById('sumUnit');
+    var sumQty = document.getElementById('sumQty');
+    var sumSubtotal = document.getElementById('sumSubtotal');
+    var sumDiscountRow = document.getElementById('sumDiscountRow');
+    var sumDiscount = document.getElementById('sumDiscount');
+    var sumTotal = document.getElementById('sumTotal');
+
+    function formatoMXN(n) {
+      return '$' + Math.round(n).toLocaleString('es-MX') + ' MXN';
+    }
+
+    function calcularTotal() {
+      var precioUnitario = Number(selectTipo.value) || 0;
+      var subtotal = precioUnitario * boletos;
+      var descuento = subtotal * (descuentoPorcentaje / 100);
+      var total = subtotal - descuento;
+
+      sumUnit.textContent = formatoMXN(precioUnitario);
+      sumQty.textContent = boletos;
+      sumSubtotal.textContent = formatoMXN(subtotal);
+
+      if (descuentoPorcentaje > 0) {
+        sumDiscountRow.style.display = 'flex';
+        sumDiscount.textContent = '-' + formatoMXN(descuento);
+      } else {
+        sumDiscountRow.style.display = 'none';
+      }
+
+      sumTotal.textContent = formatoMXN(total);
+      return Math.round(total);
+    }
+
+    document.getElementById('sumarBoleto').addEventListener('click', function () {
+      boletos++;
+      cantidadEl.textContent = boletos;
+      calcularTotal();
+    });
+    document.getElementById('restarBoleto').addEventListener('click', function () {
+      if (boletos > 0) {
+        boletos--;
+        cantidadEl.textContent = boletos;
+        calcularTotal();
+      }
+    });
+    selectTipo.addEventListener('change', calcularTotal);
+
+    document.getElementById('btnPromo').addEventListener('click', function () {
+      var codigo = document.getElementById('promo').value.trim().toUpperCase();
+      var msg = document.getElementById('promoMsg');
+      if (codigo === 'MUSTCAL15') {
+        descuentoPorcentaje = 15;
+        msg.textContent = '¡Código aplicado! 15% de descuento.';
+        msg.className = 'promo-msg ok';
+      } else if (codigo === '') {
+        descuentoPorcentaje = 0;
+        msg.textContent = '';
+        msg.className = 'promo-msg';
+      } else {
+        descuentoPorcentaje = 0;
+        msg.textContent = 'Código no válido.';
+        msg.className = 'promo-msg bad';
+      }
+      calcularTotal();
+    });
+
+    calcularTotal();
+
+    /* ====== FORMULARIO: VALIDACION + RESUMEN + CONFIRMACION ====== */
+    var formulario = document.getElementById('formulario');
+    var mensajeForm = document.getElementById('mensajeForm');
+    var modalOverlay = document.getElementById('modalOverlay');
+    var datosPendientes = null;
+
+    formulario.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      mensajeForm.textContent = '';
+
+      var nombre = document.getElementById('nombre').value.trim();
+      var correo = document.getElementById('correo').value.trim();
+
+      if (nombre === '') {
+        mensajeForm.textContent = 'El campo de nombre está vacío.';
+        return;
+      }
+      if (nombre.length < 3) {
+        mensajeForm.textContent = 'El nombre debe tener mínimo 3 letras.';
+        return;
+      }
+      if (boletos === 0) {
+        mensajeForm.textContent = 'Elige al menos 1 boleto.';
+        return;
+      }
+
+      var tipoTexto = selectTipo.options[selectTipo.selectedIndex].text;
+      var total = calcularTotal();
+      var fecha = new Date();
+
+      datosPendientes = {
+        folio: '#MUS-' + Math.floor(10000 + Math.random() * 89999),
+        nombre: nombre,
+        correo: correo,
+        tipo: tipoTexto,
+        cantidad: boletos,
+        total: total,
+        fecha: fecha.toISOString()
+      };
+
+      document.getElementById('recFolio').textContent = datosPendientes.folio;
+      document.getElementById('recNombre').textContent = nombre;
+      document.getElementById('recCorreo').textContent = correo;
+      document.getElementById('recTipo').textContent = tipoTexto;
+      document.getElementById('recCantidad').textContent = boletos;
+      document.getElementById('recFecha').textContent = fecha.toLocaleString('es-MX');
+      document.getElementById('recTotal').textContent = formatoMXN(total);
+
+      modalOverlay.classList.add('open');
+    });
+
+    function cerrarModal() {
+      modalOverlay.classList.remove('open');
+    }
+
+    document.getElementById('modalClose').addEventListener('click', cerrarModal);
+    document.getElementById('btnEditar').addEventListener('click', cerrarModal);
+
+    document.getElementById('btnConfirmar').addEventListener('click', function () {
+      if (!datosPendientes) return;
+      guardarEnHistorial(datosPendientes);
+      mensajeForm.textContent = '¡Listo, ' + datosPendientes.nombre + '! Tu reserva quedó guardada en tu historial.';
+      cerrarModal();
+
+      formulario.reset();
+      boletos = 0;
+      cantidadEl.textContent = boletos;
+      descuentoPorcentaje = 0;
+      document.getElementById('promoMsg').textContent = '';
+      document.getElementById('promoMsg').className = 'promo-msg';
+      calcularTotal();
+      renderizarHistorial();
+      datosPendientes = null;
+    });
+
+    /* ====== HISTORIAL DE RESERVAS ====== */
+    var CLAVE_HISTORIAL = 'mustcalHistorial';
+    var historyBody = document.getElementById('historyBody');
+    var emptyHistory = document.getElementById('emptyHistory');
+    var filtroAnio = document.getElementById('filtroAnio');
+
+    function obtenerHistorial() {
+      try {
+        return JSON.parse(localStorage.getItem(CLAVE_HISTORIAL)) || [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function guardarEnHistorial(reserva) {
+      var historial = obtenerHistorial();
+      historial.unshift(reserva);
+      localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial));
+    }
+
+    function poblarFiltroAnios(historial) {
+      var anios = Array.from(new Set(historial.map(function (r) {
+        return new Date(r.fecha).getFullYear();
+      }))).sort(function (a, b) { return b - a; });
+
+      var actual = filtroAnio.value;
+      filtroAnio.innerHTML = '<option value="todos">Todos los años</option>' +
+        anios.map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join('');
+
+      if (Array.from(filtroAnio.options).some(function (o) { return o.value === actual; })) {
+        filtroAnio.value = actual;
+      }
+    }
+
+    function renderizarHistorial() {
+      var historial = obtenerHistorial();
+      poblarFiltroAnios(historial);
+      var filtro = filtroAnio.value;
+
+      var filtrado = historial
+        .map(function (r, i) { return { r: r, i: i }; })
+        .filter(function (item) {
+          return filtro === 'todos' || new Date(item.r.fecha).getFullYear() === Number(filtro);
+        });
+
+      if (filtrado.length === 0) {
+        historyBody.innerHTML = '';
+        emptyHistory.style.display = 'block';
+        return;
+      }
+
+      emptyHistory.style.display = 'none';
+
+      historyBody.innerHTML = filtrado.map(function (item) {
+        var r = item.r;
+        var fechaCorta = new Date(r.fecha).toLocaleDateString('es-MX');
+        return '<tr>' +
+          '<td>' + r.folio + '</td>' +
+          '<td>' + r.nombre + '</td>' +
+          '<td>' + r.tipo + '</td>' +
+          '<td>' + r.cantidad + '</td>' +
+          '<td>' + formatoMXN(r.total) + '</td>' +
+          '<td>' + fechaCorta + '</td>' +
+          '<td><button class="del-row-btn" data-indice="' + item.i + '">Eliminar</button></td>' +
+          '</tr>';
+      }).join('');
+
+      historyBody.querySelectorAll('.del-row-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          eliminarReserva(Number(btn.dataset.indice));
+        });
+      });
+    }
+
+    function eliminarReserva(indice) {
+      var historial = obtenerHistorial();
+      historial.splice(indice, 1);
+      localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial));
+      renderizarHistorial();
+    }
+
+    filtroAnio.addEventListener('change', renderizarHistorial);
+
+    document.getElementById('btnLimpiarHistorial').addEventListener('click', function () {
+      if (confirm('¿Seguro que quieres borrar todo tu historial de reservas? Esta acción no se puede deshacer.')) {
+        localStorage.removeItem(CLAVE_HISTORIAL);
+        renderizarHistorial();
+      }
+    });
+
+    renderizarHistorial();
+
+  })();
+  </script>
+
+</body>
+</html>
