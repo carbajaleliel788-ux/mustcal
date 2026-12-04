@@ -6,7 +6,7 @@ Todos los artistas del proyecto son ficticios.
 
 **Página publicada:** https://mustcal.vercel.app
 
-**Repositorio:** https://github.com/TU-USUARIO/TU-REPOSITORIO
+**Repositorio:** https://github.com/carbajaleliel788-ux/mustcal
 
 ---
 
